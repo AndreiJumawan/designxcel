@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Image Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Background Image Test</h1>
+        <p>This page tests the background image functionality.</p>
+        
+        <button class="test-button" onclick="testBackgroundImage()">Test Background Image</button>
+        <button class="test-button" onclick="clearBackground()">Clear Background</button>
+        <button class="test-button" onclick="checkCurrentStyles()">Check Current Styles</button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        async function testBackgroundImage() {
+            try {
+                showStatus('Testing background image...', 'info');
+                
+                const response = await fetch('http://localhost:5000/api/theme/active');
+                const data = await response.json();
+                
+                if (data.backgroundImage) {
+                    const fullImageUrl = data.backgroundImage.startsWith('http') 
+                        ? data.backgroundImage 
+                        : `http://localhost:5000${data.backgroundImage}`;
+                    
+                    // Apply background image
+                    document.body.style.backgroundImage = `url('${fullImageUrl}')`;
+                    document.body.style.backgroundSize = 'cover';
+                    document.body.style.backgroundPosition = 'center';
+                    document.body.style.backgroundRepeat = 'no-repeat';
+                    document.body.style.backgroundAttachment = 'fixed';
+                    document.body.style.backgroundColor = 'transparent';
+                    
+                    showStatus(`Background image applied: ${fullImageUrl}`, 'success');
+                } else {
+                    showStatus('No background image set in theme settings', 'info');
+                }
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function clearBackground() {
+            document.body.style.backgroundImage = 'none';
+            document.body.style.backgroundColor = '';
+            showStatus('Background cleared', 'success');
+        }
+
+        function checkCurrentStyles() {
+            const styles = {
+                backgroundImage: document.body.style.backgroundImage,
+                backgroundColor: document.body.style.backgroundColor,
+                backgroundSize: document.body.style.backgroundSize,
+                backgroundPosition: document.body.style.backgroundPosition
+            };
+            
+            showStatus(`Current styles: ${JSON.stringify(styles, null, 2)}`, 'info');
+        }
+
+        // Auto-test on page load
+        window.addEventListener('load', () => {
+            setTimeout(testBackgroundImage, 1000);
+        });
+    </script>
+</body>
+</html> 

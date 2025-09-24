@@ -1,0 +1,14 @@
+# Email Configuration for Contact Form
+# Copy this to .env file in the backend directory
+
+# For Gmail, you'll need to use an App Password instead of your regular password
+# Generate an App Password: https://support.google.com/accounts/answer/185833
+EMAIL_USER=design.xcel01@gmail.com
+EMAIL_PASS=your-app-password-here
+
+# Instructions:
+# 1. Create a .env file in the backend directory
+# 2. Copy the EMAIL_USER and EMAIL_PASS values above
+# 3. Replace 'your-app-password-here' with your Gmail App Password
+# 4. Make sure to enable 2-factor authentication on your Gmail account
+# 5. Generate an App Password: https://myaccount.google.com/apppasswords

@@ -1,0 +1,31 @@
+EMAIL SETUP INSTRUCTIONS
+========================
+
+To make the contact form send emails, you need to:
+
+1. Create a .env file in the backend directory with:
+   EMAIL_USER=design.xcel01@gmail.com
+   EMAIL_PASS=your-gmail-app-password
+
+2. Get a Gmail App Password:
+   - Go to https://myaccount.google.com/apppasswords
+   - Enable 2-factor authentication if not already enabled
+   - Generate an App Password for "Mail"
+   - Use that 16-character password as EMAIL_PASS
+
+3. The contact form will work without email (it will just log the error)
+   - Database storage will still work
+   - Form validation will still work
+   - Only email sending will fail
+
+4. Test the form by opening test-contact-form.html in your browser
+   - Make sure the backend server is running on port 5000
+   - Fill out the form and submit
+   - Check the browser console for any errors
+
+CURRENT STATUS:
+- ✅ Backend API endpoint created
+- ✅ Email validation implemented
+- ✅ Database table created
+- ✅ Frontend form updated
+- ⚠️  Email sending needs Gmail App Password setup

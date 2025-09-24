@@ -1,0 +1,9 @@
+@echo off
+echo Starting Office Furniture 3D Configurator...
+echo.
+cd frontend
+echo Installing dependencies...
+call npm install
+echo.
+echo Starting development server...
+call npm start
